@@ -25,13 +25,13 @@ En la historia describe la funcionalidad completa indicando la lista completa de
 Devuelve la historia de usuario en formato markdown.
 
 
-## Prompt 3: (Resultado no controlado: empezó por la implmentación y luegor greó los tests. Aprendizaje olvidado: faltó indicar que no haga la implementación)
+## Prompt 3: (Resultado no controlado: empezó por la implmentación y luegor greó los tests. Aprendizaje olvidado: faltó indicar que no haga la implementación  - contexto archivo us-001.md en el prompt)
 
 Eres un experto en testing con Node.js y Jest. Dada la siguiente historia de usuario:
 Utilizando las buenas prácticas de testing, crea los test cases para el controller y el service. 
 
 
-## Prompt 4: (Revisi{on de tareas pendientes para completar la historia de usuario)
+## Prompt 4: (Revisión de tareas pendientes para completar la historia de usuario - contexto archivo us-001.md en el prompt)
 
 Como experto en desarrollo backend con Node.js, Express y Prisma, revisa el detalle de la HU y verifica si es necesario completar tareas para terminar la implementación.
 
@@ -47,3 +47,12 @@ Entiende la necesidad y crea una historia de usuario agregando detalle técnico 
 En la historia describe la funcionalidad completa indicando la lista completa de todos los campos a considerar, la firma detallada del endpoint y los criterios de aceptación. Indica todo los pasos necesarios para implementar esta funcionalidad y que la historia de usuario esté completa como toda la documentación que sea necesaria actualizar, test cases a crear, etc.
 Devuelve la historia de usuario en formato markdown.
 
+
+## Prompt 6: (Implementación de la US-002 - contexto archivo us-002.md en el prompt)
+
+Eres un experto en desarrollo backend con Node.js, Express y Prisma. En base al detalle de la historia de usuario desarrolla las treas para completarla.
+
+
+## Prompt 7: 
+
+Para la implementación del endpoint PUT /candidates/:id/stage considera en el payload del request el atributo score que debe impactar en el campo score del modelo interview. Efectúa todos los cambios necesarios en la implementación para dejar este cambio en funcionamiento, incluyendo los tests y actualiza toda la documentación.

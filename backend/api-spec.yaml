@@ -261,3 +261,101 @@ paths:
                     type: string
                     example: Internal Server Error
 
+  /candidates/{id}/stage:
+    put:
+      summary: Update candidate interview stage
+      description: Updates the current interview step for a candidate's application to a specific position.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Candidate ID
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - positionId
+                - interviewStepId
+              properties:
+                positionId:
+                  type: integer
+                  description: ID of the position the candidate applied to
+                interviewStepId:
+                  type: integer
+                  description: ID of the new interview step
+                score:
+                  type: integer
+                  nullable: true
+                  description: Optional score for the interview at the step the candidate is leaving
+                employeeId:
+                  type: integer
+                  nullable: true
+                  description: Optional employee ID of the interviewer. Required when scoring a step without previous interviews
+      responses:
+        '200':
+          description: Stage updated successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Interview stage updated successfully
+                  application:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                      candidateId:
+                        type: integer
+                      positionId:
+                        type: integer
+                      previousInterviewStep:
+                        type: object
+                        properties:
+                          id:
+                            type: integer
+                          name:
+                            type: string
+                      currentInterviewStep:
+                        type: object
+                        properties:
+                          id:
+                            type: integer
+                          name:
+                            type: string
+        '400':
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+        '404':
+          description: Candidate or application not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Internal Server Error
+

@@ -1,8 +1,11 @@
+import { PrismaClient } from '@prisma/client';
 import { Candidate } from '../../domain/models/Candidate';
 import { validateCandidateData } from '../validator';
 import { Education } from '../../domain/models/Education';
 import { WorkExperience } from '../../domain/models/WorkExperience';
 import { Resume } from '../../domain/models/Resume';
+
+const prisma = new PrismaClient();
 
 export const addCandidate = async (candidateData: any) => {
     try {
@@ -62,4 +65,110 @@ export const findCandidateById = async (id: number): Promise<Candidate | null> =
         console.error('Error al buscar el candidato:', error);
         throw new Error('Error al recuperar el candidato');
     }
+};
+
+export const updateCandidateInterviewStage = async (
+    candidateId: number,
+    positionId: number,
+    interviewStepId: number,
+    score?: number,
+    employeeId?: number
+) => {
+    const candidate = await prisma.candidate.findUnique({
+        where: { id: candidateId }
+    });
+    if (!candidate) {
+        throw { statusCode: 404, message: 'Candidate not found' };
+    }
+
+    const application = await prisma.application.findFirst({
+        where: { candidateId, positionId },
+        include: {
+            interviewStep: { select: { id: true, name: true } },
+            position: { select: { interviewFlowId: true } }
+        }
+    });
+    if (!application) {
+        throw { statusCode: 404, message: 'Application not found for this candidate and position' };
+    }
+
+    if (application.currentInterviewStep === interviewStepId) {
+        throw { statusCode: 400, message: 'Candidate is already in this interview stage' };
+    }
+
+    const interviewStep = await prisma.interviewStep.findFirst({
+        where: {
+            id: interviewStepId,
+            interviewFlowId: application.position.interviewFlowId
+        }
+    });
+    if (!interviewStep) {
+        throw { statusCode: 400, message: 'Interview step does not belong to the position\'s interview flow' };
+    }
+
+    const previousStep = application.interviewStep;
+
+    // Validaciones pre-transacción para score sin entrevistas previas
+    if (score !== undefined) {
+        const existingInterviews = await prisma.interview.findMany({
+            where: {
+                applicationId: application.id,
+                interviewStepId: previousStep.id
+            }
+        });
+
+        if (existingInterviews.length === 0 && employeeId === undefined) {
+            throw { statusCode: 400, message: 'employeeId is required when scoring a step without previous interviews' };
+        }
+
+        // Ejecutar update de etapa + score en una transacción
+        await prisma.$transaction(async (tx) => {
+            await tx.application.update({
+                where: { id: application.id },
+                data: { currentInterviewStep: interviewStepId }
+            });
+
+            if (existingInterviews.length > 0) {
+                await tx.interview.updateMany({
+                    where: {
+                        applicationId: application.id,
+                        interviewStepId: previousStep.id
+                    },
+                    data: { score }
+                });
+            } else {
+                await tx.interview.create({
+                    data: {
+                        applicationId: application.id,
+                        interviewStepId: previousStep.id,
+                        employeeId: employeeId!,
+                        interviewDate: new Date(),
+                        score
+                    }
+                });
+            }
+        });
+    } else {
+        await prisma.application.update({
+            where: { id: application.id },
+            data: { currentInterviewStep: interviewStepId }
+        });
+    }
+
+    return {
+        message: 'Interview stage updated successfully',
+        application: {
+            id: application.id,
+            candidateId,
+            positionId,
+            previousInterviewStep: {
+                id: previousStep.id,
+                name: previousStep.name
+            },
+            currentInterviewStep: {
+                id: interviewStep.id,
+                name: interviewStep.name
+            }
+        }
+    };
 };
