@@ -186,3 +186,78 @@ paths:
         '500':
           description: Error during the file upload process
 
+  /positions/{id}/candidates:
+    get:
+      summary: Get candidates for a position
+      description: Returns all candidates with active applications for a given position, including their current interview step and average score.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID of the position
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: List of candidates for the position
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  positionId:
+                    type: integer
+                    description: ID of the queried position
+                  positionTitle:
+                    type: string
+                    description: Title of the position
+                  candidates:
+                    type: array
+                    description: Array of candidates (empty if no applications)
+                    items:
+                      type: object
+                      properties:
+                        candidateId:
+                          type: integer
+                          description: ID of the candidate
+                        fullName:
+                          type: string
+                          description: Full name (firstName + lastName)
+                        currentInterviewStep:
+                          type: string
+                          description: Name of the current interview step
+                        averageScore:
+                          type: number
+                          nullable: true
+                          description: Average score across all interviews with a score. Null if no scores exist.
+        '400':
+          description: Invalid position ID format
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Invalid position ID format
+        '404':
+          description: Position not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Position not found
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Internal Server Error
+

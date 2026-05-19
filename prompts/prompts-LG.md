@@ -23,3 +23,14 @@ La puntuación media del candidato. Considerar que cada entrevista (interview) r
 Entiende la necesidad y crea una historia de usuario agregando detalle técnico y más específico para que pueda ser implementada por un developer en forma autónoma.  
 En la historia describe la funcionalidad completa indicando la lista completa de todos los campos a considerar, la firma detallada del endpoint y los criterios de aceptación. Indica todo los pasos necesarios para implementar esta funcionalidad y que la historia de usuario esté completa como toda la documentación que sea necesaria actualizar, test cases a crear, etc.
 Devuelve la historia de usuario en formato markdown.
+
+## Prompt 3: (Resultado no controlado: empezó por la implmentación y luegor greó los tests. Aprendizaje olvidado: faltó indicar que no haga la implementación)
+
+Eres un experto en testing con Node.js y Jest. Dada la siguiente historia de usuario:
+Utilizando las buenas prácticas de testing, crea los test cases para el controller y el service. 
+
+## Prompt 4:
+
+Como experto en desarrollo backend con Node.js, Express y Prisma, revisa el detalle de la HU y verifica si es necesario completar tareas para terminar la implementación.
+
+
