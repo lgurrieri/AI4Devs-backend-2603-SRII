@@ -1,0 +1,25 @@
+# Tools 
+**IDE**: VSCode with Github Copilot
+
+**Model**: Claude Opus 4.6 
+
+# Prompting
+
+## Prompt 1: (Añado contexto documental al proyecto creando un ERD de la base de datos)
+Eres eun experto en base de datos. Crea un ERD de la base de datos en formato mermaid @file:schema.prisma explicando campos y relaciones.
+
+
+## Prompt 2: (creo un historia de usuario detallada para el endpoint GET /positions/:id/candidates)
+
+Eres un experto en producto. Te acaban de elevar este requerimiento: 
+
+"Necesitamos un endpoint GET /positions/:id/candidates que recogerá todos los candidatos en proceso para una determinada posición, es decir, todas las aplicaciones para un determinado positionID. Debe proporcionar la siguiente información básica: 
+Nombre completo del candidato (de la tabla candidate).
+
+current_interview_step: en qué fase del proceso está el candidato (de la tabla application).
+
+La puntuación media del candidato. Considerar que cada entrevista (interview) realizada por el candidato tiene un score."
+
+Entiende la necesidad y crea una historia de usuario agregando detalle técnico y más específico para que pueda ser implementada por un developer en forma autónoma.  
+En la historia describe la funcionalidad completa indicando la lista completa de todos los campos a considerar, la firma detallada del endpoint y los criterios de aceptación. Indica todo los pasos necesarios para implementar esta funcionalidad y que la historia de usuario esté completa como toda la documentación que sea necesaria actualizar, test cases a crear, etc.
+Devuelve la historia de usuario en formato markdown.
